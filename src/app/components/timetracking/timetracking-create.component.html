@@ -1,0 +1,122 @@
+<section class="time-entry-page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Pointage intelligent</p>
+      <h1>Creer un pointage</h1>
+      <p class="subtitle">Controle des chevauchements, duree automatique et totaux jour/semaine/mois.</p>
+    </div>
+    <div class="hero-badge">
+      <i class="pi pi-clock"></i>
+      <span>Suivi precise du temps</span>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <section class="sakai-card"><p>Chargement des donnees...</p></section>
+  } @else {
+    <div class="layout-grid">
+      <section class="sakai-card form-card">
+        <h2>Nouveau pointage</h2>
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+
+        @if (overlapError()) {
+          <p class="error">{{ overlapError() }}</p>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="form-grid">
+            <label class="field">
+              <span>Utilisateur</span>
+              <select formControlName="idUtilisateur">
+                <option [value]="0">Selectionner un utilisateur</option>
+                @for (u of users(); track u.idUtilisateur) {
+                  <option [value]="u.idUtilisateur">{{ u.nom }} {{ u.prenom }} ({{ u.email }})</option>
+                }
+              </select>
+              @if (hasControlError('idUtilisateur')) {
+                <small class="error">Utilisateur obligatoire.</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>Client (optionnel)</span>
+              <select formControlName="idClient">
+                <option [value]="0">Aucun client</option>
+                @for (c of clients(); track c.idClient) {
+                  <option [value]="c.idClient">{{ c.nomClient }}</option>
+                }
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Date/Heure debut</span>
+              <input type="datetime-local" formControlName="dateHeureDebut" />
+              @if (hasControlError('dateHeureDebut')) {
+                <small class="error">Date de debut obligatoire.</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>Date/Heure fin</span>
+              <input type="datetime-local" formControlName="dateHeureFin" />
+              @if (hasControlError('dateHeureFin')) {
+                <small class="error">Date de fin obligatoire.</small>
+              }
+            </label>
+          </div>
+
+          <label class="field field-full">
+            <span>Description</span>
+            <textarea rows="4" formControlName="description" placeholder="Details de l'activite..." ></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" [disabled]="saving() || !!overlapError()">
+              {{ saving() ? 'Enregistrement...' : 'Enregistrer le pointage' }}
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="side-column">
+        <article class="sakai-card metrics-card">
+          <h3>Duree du pointage</h3>
+          <p class="metric">{{ formatDuration(currentDurationMinutes()) }}</p>
+          <p class="meta">Calcul automatique selon les heures saisies.</p>
+        </article>
+
+        <article class="sakai-card metrics-card">
+          <h3>Totaux previsionnels</h3>
+          <div class="stats">
+            <div>
+              <span>Journalier</span>
+              <strong>{{ formatDuration(dayTotalMinutes()) }}</strong>
+            </div>
+            <div>
+              <span>Hebdomadaire</span>
+              <strong>{{ formatDuration(weekTotalMinutes()) }}</strong>
+            </div>
+            <div>
+              <span>Mensuel</span>
+              <strong>{{ formatDuration(monthTotalMinutes()) }}</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="sakai-card rules-card">
+          <h3>Regles appliquees</h3>
+          <ul>
+            <li>Date fin strictement superieure a date debut</li>
+            <li>Interdiction du chevauchement pour un meme utilisateur</li>
+            <li>Duree calculee automatiquement</li>
+            <li>Coordination utilisateur/client</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+  }
+</section>

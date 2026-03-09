@@ -1,0 +1,42 @@
+<section class="sakai-card">
+  <div class="sakai-toolbar">
+    <h2>Liste des {{ config.title }}</h2>
+    <button type="button" class="btn btn-primary" (click)="goToCreate()">Creer</button>
+  </div>
+
+  @if (loading) {
+    <p>Chargement...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <div class="table-wrap">
+    <table class="sakai-table">
+      <thead>
+        <tr>
+          @for (col of config.columns; track col.key) {
+            <th>{{ col.label }}</th>
+          }
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row[config.idKey]) {
+          <tr>
+            @for (col of config.columns; track col.key) {
+              <td>{{ cellValue(row, col.key) }}</td>
+            }
+            <td>
+              <button type="button" class="btn btn-ghost" (click)="goToEdit(row)">Modifier</button>
+              @if (config.supportsDelete) {
+                <button type="button" class="btn btn-danger" (click)="deleteRow(row)">Supprimer</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

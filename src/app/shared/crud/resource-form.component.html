@@ -1,0 +1,32 @@
+<section class="sakai-card">
+  <h2>{{ mode === 'edit' ? 'Modifier' : 'Creer' }} {{ config.title }}</h2>
+
+  @if (loading) {
+    <p>Chargement...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-grid">
+      @for (field of config.fields; track field.key) {
+        <label class="field">
+          <span>{{ field.label }}</span>
+          <input [type]="field.type" [formControlName]="controlName(field)" />
+          @if (hasError(field)) {
+            <small class="error">{{ field.label }} est obligatoire.</small>
+          }
+        </label>
+      }
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" [disabled]="saving">
+        {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
+    </div>
+  </form>
+</section>

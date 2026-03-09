@@ -1,3 +1,183 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.cdnfonts.com/css/lato');
+@import 'primeicons/primeicons.css';
 
-@import "tailwindcss";
+:root {
+  --surface-ground: #f5f7fb;
+  --surface-card: #ffffff;
+  --surface-border: #e5e7eb;
+  --text-color: #1f2937;
+  --text-muted: #64748b;
+  --primary: #10b981;
+  --primary-dark: #059669;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: 'Lato', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--surface-ground);
+  color: var(--text-color);
+}
+
+h2,
+h3 {
+  margin-top: 0;
+}
+
+code {
+  background: #eef2ff;
+  border-radius: 6px;
+  padding: 0.2rem 0.4rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.sakai-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+}
+
+.sakai-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 0.8rem;
+}
+
+.sakai-toolbar h2 {
+  margin: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+}
+
+.sakai-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.sakai-table thead th {
+  text-align: left;
+  padding: 0.8rem;
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.sakai-table td {
+  padding: 0.8rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.sakai-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field span {
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 0.62rem 0.72rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-secondary,
+.btn-ghost {
+  background: #fff;
+  color: #1f2937;
+  border-color: #cbd5e1;
+}
+
+.btn-danger {
+  background: #fff;
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .sakai-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+}

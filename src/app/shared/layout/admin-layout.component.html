@@ -1,0 +1,37 @@
+<div class="layout-wrapper">
+  <aside class="layout-sidebar">
+    <a class="layout-logo" routerLink="/dashboard">
+      <i class="pi pi-building"></i>
+      <span>GENIE CIVIL</span>
+    </a>
+
+    <nav class="layout-menu">
+      @for (item of navItems; track item.route) {
+        <a [routerLink]="item.route" routerLinkActive="active">
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <section class="layout-main-container">
+    <header class="layout-topbar">
+      <div class="topbar-title">
+        <h2>Administration Genie Civil</h2>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="topbar-action">
+          <i class="pi pi-bell"></i>
+        </button>
+        <button type="button" class="topbar-action">
+          <i class="pi pi-user"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout-main">
+      <router-outlet></router-outlet>
+    </main>
+  </section>
+</div>
